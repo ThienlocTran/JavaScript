@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thời Trang Thú Cưng - MilkCat Shop</title>
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/style.css">
+    <link rel="stylesheet" href="../../css/base/responsive.css">
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/navigation.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/cart.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/components/product-card.css">
+    <link rel="stylesheet" href="../../css/style.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 0123 456 789</span>
+                    <span><i class="fas fa-envelope"></i> info@milkcatshop.com</span>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="../../image/logo.png" alt="MilkCat Shop">
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li class="dropdown">
+                            <a href="#">Sản phẩm <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="thucan.html">Thức ăn</a></li>
+                                <li><a href="spa.html">Spa & Chăm sóc</a></li>
+                                <li><a href="thoitrang.html">Thời trang</a></li>
+                                <li><a href="phukien.html">Phụ kiện</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section fashion-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Thời Trang Thú Cưng</h1>
+                <p>Bộ sưu tập thời trang đẹp mắt, thoải mái cho thú cưng của bạn</p>
+                <a href="#featured-fashion" class="cta-button">Khám phá ngay</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Categories -->
+    <section class="fashion-categories">
+        <div class="container">
+            <h2 class="section-title">Danh Mục Thời Trang</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3>Áo thời trang</h3>
+                    <p>Áo len, áo khoác, áo vest</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-hat-cowboy"></i>
+                    </div>
+                    <h3>Mũ & Nón</h3>
+                    <p>Mũ len, nón bảo hiểm, mũ thời trang</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-shoe-prints"></i>
+                    </div>
+                    <h3>Giày & Tất</h3>
+                    <p>Giày bảo vệ, tất len, giày thời trang</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Phụ kiện</h3>
+                    <p>Nơ, vòng cổ, dây đeo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Fashion Section -->
+    <section id="featured-fashion" class="featured-fashion">
+        <div class="container">
+            <h2 class="section-title">Thời Trang Nổi Bật</h2>
+            <div class="product-grid" id="fashionProductGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-controls">
+                <button class="prev-btn" id="prevBtn">← Trước</button>
+                <span class="page-info" id="pageInfo">Trang 1</span>
+                <button class="next-btn" id="nextBtn">Sau →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Size Guide Section -->
+    <section class="size-guide">
+        <div class="container">
+            <h2 class="section-title">Hướng Dẫn Chọn Size</h2>
+            <div class="size-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Size</th>
+                            <th>Cổ (cm)</th>
+                            <th>Ngực (cm)</th>
+                            <th>Lưng (cm)</th>
+                            <th>Phù hợp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>XS</td>
+                            <td>20-25</td>
+                            <td>30-35</td>
+                            <td>25-30</td>
+                            <td>Mèo con, chó nhỏ</td>
+                        </tr>
+                        <tr>
+                            <td>S</td>
+                            <td>25-30</td>
+                            <td>35-40</td>
+                            <td>30-35</td>
+                            <td>Mèo trưởng thành nhỏ</td>
+                        </tr>
+                        <tr>
+                            <td>M</td>
+                            <td>30-35</td>
+                            <td>40-45</td>
+                            <td>35-40</td>
+                            <td>Mèo trưởng thành</td>
+                        </tr>
+                        <tr>
+                            <td>L</td>
+                            <td>35-40</td>
+                            <td>45-50</td>
+                            <td>40-45</td>
+                            <td>Mèo lớn, chó nhỏ</td>
+                        </tr>
+                        <tr>
+                            <td>XL</td>
+                            <td>40-45</td>
+                            <td>50-55</td>
+                            <td>45-50</td>
+                            <td>Chó trung bình</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="measurement-tips">
+                <h3>Mẹo đo size:</h3>
+                <ul>
+                    <li>Đo vòng cổ: Đo quanh cổ, để lỏng 1-2 ngón tay</li>
+                    <li>Đo vòng ngực: Đo quanh ngực tại điểm rộng nhất</li>
+                    <li>Đo chiều dài lưng: Từ cổ đến gốc đuôi</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fashion Tips Section -->
+    <section class="fashion-tips">
+        <div class="container">
+            <h2 class="section-title">Mẹo Thời Trang</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h3>Chọn theo thời tiết</h3>
+                    <p>Mùa đông chọn áo len ấm, mùa hè chọn áo cotton thoáng mát</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-ruler"></i>
+                    </div>
+                    <h3>Đo size chính xác</h3>
+                    <p>Đo kỹ các kích thước để chọn size phù hợp, tránh quá chật hoặc quá rộng</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Phối màu hài hòa</h3>
+                    <p>Chọn màu sắc phù hợp với màu lông và tính cách của thú cưng</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Đăng ký nhận tin</h2>
+                <p>Nhận thông tin về bộ sưu tập mới và khuyến mãi đặc biệt</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Nhập email của bạn" required>
+                    <button type="submit">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MilkCat Shop</h3>
+                    <p>Chăm sóc thú cưng của bạn với tình yêu thương và trách nhiệm</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="html/thucan.html">Thức ăn</a></li>
+                        <li><a href="html/spa.html">Spa & Chăm sóc</a></li>
+                        <li><a href="html/thoitrang.html">Thời trang</a></li>
+                        <li><a href="html/phukien.html">Phụ kiện</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                        <li><a href="#shipping">Chính sách vận chuyển</a></li>
+                        <li><a href="#return">Chính sách đổi trả</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Thông tin liên hệ</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</p>
+                    <p><i class="fas fa-phone"></i> 0123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@milkcatshop.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MilkCat Shop. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>Giỏ hàng</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-total">
+                <div class="total-info">
+                    <span>Tổng cộng:</span>
+                    <span id="cartTotal">0 ₫</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+    <script type="module" src="../../JS/main.js"></script>
+    <script type="module">
+        import { featuredProducts } from '../../JS/modules/productData.js';
+        import { renderProductCard } from '../../JS/modules/productCard.js';
+        import cartService from '../../JS/services/cartService.js';
+
+        // Filter fashion products
+        const fashionProducts = Object.values(featuredProducts).filter(product => 
+            product.category === 'thoitrang'
+        );
+
+        const PRODUCTS_PER_PAGE = 6;
+        let currentPage = 0;
+
+        function renderFashionProducts(page = 0) {
+            const startIndex = page * PRODUCTS_PER_PAGE;
+            const endIndex = startIndex + PRODUCTS_PER_PAGE;
+            const productsToShow = fashionProducts.slice(startIndex, endIndex);
+
+            const productGrid = document.getElementById('fashionProductGrid');
+            productGrid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const productCard = renderProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            // Add event listeners for add to cart buttons
+            const addToCartButtons = productGrid.querySelectorAll('.add-to-cart-btn');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const productId = button.closest('.product-card').getAttribute('data-id');
+                    const product = featuredProducts[productId];
+                    if (product) {
+                        cartService.addToCart(product, 1);
+                    }
+                });
+            });
+
+            // Add event listeners for quick view
+            const productImages = productGrid.querySelectorAll('.product-img, .quick-view-btn');
+            productImages.forEach(element => {
+                element.addEventListener('click', () => {
+                    const productId = element.closest('.product-card').getAttribute('data-id');
+                    window.location.href = `../chitiet/product-detail.html?id=${productId}`;
+                });
+            });
+
+            updatePaginationButtons();
+        }
+
+        function updatePaginationButtons() {
+            const totalPages = Math.ceil(fashionProducts.length / PRODUCTS_PER_PAGE);
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const pageInfo = document.getElementById('pageInfo');
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= totalPages - 1;
+            pageInfo.textContent = `Trang ${currentPage + 1} / ${totalPages}`;
+        }
+
+        function bindPaginationEvents() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 0) {
+                    currentPage--;
+                    renderFashionProducts(currentPage);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(fashionProducts.length / PRODUCTS_PER_PAGE);
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    renderFashionProducts(currentPage);
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFashionProducts();
+            bindPaginationEvents();
+            console.log('✅ Trang Thời trang đã sẵn sàng với hiển thị sản phẩm động!');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* Button chung */
+.btn {
+  display: inline-block !important;
+  padding: 8px 20px;
+  border: none;
+  border-radius: 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+  outline: none;
+  margin-left: 4px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.btn-login {
+  background: #fff;
+  color: #ff7e5f;
+  border: 2px solid #ff7e5f;
+  box-shadow: 0 2px 8px #ffd6c050;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.btn-login:hover {
+  background: #ffe0e9;
+  color: #d72660;
+}
+.btn-register {
+  background: #ff7e5f;
+  color: #fff;
+  border: 2px solid #ff7e5f;
+  box-shadow: 0 2px 8px #ffd6c050;
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.btn-register:hover {
+  background: #d72660;
+  border-color: #d72660;
+  color: #fff;
+}

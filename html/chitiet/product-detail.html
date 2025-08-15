@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm - MilkCat Shop</title>
+    <!-- Base styles -->
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/style.css">
+    <link rel="stylesheet" href="../../css/base/responsive.css">
+    <!-- Component styles -->
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/navigation.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/cart.css">
+    <link rel="stylesheet" href="../../css/components/product-card.css">
+    <!-- Section styles -->
+    <link rel="stylesheet" href="../../css/sections/footer.css">
+    <link rel="stylesheet" href="../../css/components/login-modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: #FFF0E1;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .breadcrumb a {
+            color: #ff7e5f;
+            text-decoration: none;
+        }
+        .breadcrumb a:hover {
+            color: #dd2476;
+        }
+        
+        /* Main Container */
+        .product-detail-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 40px;
+            display: flex;
+            gap: 40px;
+        }
+        
+        /* Left Section - Images */
+        .product-images {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            height: fit-content;
+        }
+        
+        .main-image {
+            position: relative;
+            width: 100%;
+            height: 420px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(255,126,95,0.1);
+        }
+        
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+        
+        .image-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            color: #ff7e5f;
+            transition: all 0.3s;
+            z-index: 2;
+        }
+        
+        .image-nav:hover {
+            background: #ff7e5f;
+            color: white;
+        }
+        
+        .image-nav.prev {
+            left: 15px;
+        }
+        
+        .image-nav.next {
+            right: 15px;
+        }
+        
+        .thumbnail-gallery {
+            display: flex;
+            gap: 6px;
+            justify-content: space-between;
+            width: 100%;
+            height: 100px;
+        }
+        
+        .thumbnail {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        
+        .thumbnail.active {
+            border-color: #ff7e5f;
+        }
+        
+        .thumbnail:hover {
+            border-color: #ff7e5f;
+            transform: scale(1.05);
+        }
+        
+        /* Right Section - Info */
+        .product-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .product-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ff512f;
+            line-height: 1.2;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #dd2476;
+        }
+        
+        .original-price {
+            font-size: 1.2rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .discount-badge {
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .product-badges {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .badge {
+            background: #ff7e5f;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-specs {
+            background: #fff7f2;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .spec-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .spec-value {
+            color: #666;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            padding: 5px;
+        }
+        
+        .quantity-btn {
+            background: none;
+            border: none;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 5px 10px;
+            color: #ff7e5f;
+        }
+        
+        .quantity-input {
+            border: none;
+            text-align: center;
+            width: 50px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .action-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .add-to-cart-btn {
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: white;
+        }
+        
+        .buy-now-btn {
+            background: #ff7e5f;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,126,95,0.3);
+        }
+        
+        /* Product Reviews */
+        .product-reviews {
+            margin-top: 40px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 40px;
+        }
+        
+        .reviews-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .reviews-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+        
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .average-rating {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ff7e5f;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+        
+        .star {
+            font-size: 20px;
+            color: #ffd700;
+        }
+        
+        .review-count {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .reviewer-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .review-date {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            margin: 5px 0;
+        }
+        
+        .review-text {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Accordion for detailed description */
+        .product-description {
+            margin-top: 40px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            padding: 40px;
+        }
+        
+        .accordion-container {
+            max-width: 100%;
+        }
+        
+        .accordion-item {
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .accordion-title {
+            background: #fff7f2;
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .accordion-title:hover {
+            background: #ffe8d6;
+        }
+        
+        .accordion-title.active {
+            background: #ff7e5f;
+            color: white;
+        }
+        
+        .toggle-icon {
+            font-size: 18px;
+            transition: transform 0.3s;
+        }
+        
+        .accordion-title.active .toggle-icon {
+            transform: rotate(45deg);
+        }
+        
+        .accordion-content {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .accordion-content.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+        
+        .accordion-content p {
+            margin: 0;
+            line-height: 1.6;
+            color: #666;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .product-detail-container {
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+            
+            .product-images, .product-info {
+                max-width: 100%;
+            }
+            
+            .main-image {
+                height: 350px;
+            }
+            
+            .thumbnail-gallery {
+                gap: 4px;
+                height: 85px;
+            }
+            
+            .thumbnail {
+                width: 85px;
+                height: 85px;
+            }
+            
+            .product-title {
+                font-size: 1.5rem;
+            }
+            
+            .current-price {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-detail-container {
+                padding: 15px;
+            }
+            
+            .main-image {
+                height: 300px;
+            }
+            
+            .thumbnail {
+                width: 72px;
+                height: 72px;
+            }
+            
+            .thumbnail-gallery {
+                gap: 3px;
+                height: 72px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <!-- Bên trái: Logo + Tên shop -->
+        <div class="header-left">
+                          <img src="../../image/logo.png" alt="Milk Cat Logo" class="logo-img" />
+          <span class="shop-name">Milk Cat</span>
+        </div>
+        <!-- Chính giữa: Menu điều hướng -->
+        <nav class="main-nav">
+          <ul>
+                                <li><a href="../menu/index.html">Trang chủ</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">Dịch vụ sản phẩm</a>
+              <ul class="dropdown-menu">
+                                            <li><a href="../menu/thucan.html">Thức ăn</a></li>
+                            <li><a href="../menu/spa.html">Spa</a></li>
+                            <li><a href="../menu/thoitrang.html">Thời Trang</a></li>
+                            <li><a href="../menu/phukien.html">Phụ kiện</a></li>
+              </ul>
+            </li>
+                                <li><a href="../menu/tintuc.html">Tin tức</a></li>
+                    <li><a href="../menu/lienhe.html">Liên Hệ</a></li>
+          </ul>
+        </nav>
+        <!-- Bên phải: Tìm kiếm + Giỏ hàng + Đăng nhập/Đăng ký -->
+        <div class="header-right">
+          <form class="search-box">
+            <input type="text" placeholder="Tìm kiếm sản phẩm..." />
+            <button type="submit" class="search-btn" aria-label="Tìm kiếm"><span class="search-icon">🔍</span></button>
+          </form>
+          <button class="cart-btn" aria-label="Giỏ hàng">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <button class="btn btn-login">Đăng nhập</button>
+          <button class="btn btn-register">Đăng ký</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="../menu/index.html">Trang chủ</a> / 
+        <a href="#" id="categoryLink">Sản phẩm</a> / 
+        <span id="productName">Chi tiết sản phẩm</span>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="product-detail-container">
+        <!-- Left Section - Images -->
+        <div class="product-images">
+            <div class="main-image">
+                <img id="mainImage" src="" alt="Ảnh sản phẩm">
+                <button class="image-nav prev" id="prevBtn">‹</button>
+                <button class="image-nav next" id="nextBtn">›</button>
+            </div>
+            <div class="thumbnail-gallery" id="thumbnailGallery">
+                <!-- Thumbnails will be generated by JS -->
+            </div>
+        </div>
+        
+        <!-- Right Section - Info -->
+        <div class="product-info">
+            <h1 class="product-title" id="productTitle">Tên sản phẩm</h1>
+            
+            <div class="product-price">
+                <span class="current-price" id="currentPrice">Giá</span>
+                <span class="original-price" id="originalPrice"></span>
+                <span class="discount-badge" id="discountBadge"></span>
+            </div>
+            
+            <div class="product-badges" id="productBadges">
+                <!-- Badges will be generated by JS -->
+            </div>
+            
+            <div class="product-specs" id="productSpecs">
+                <!-- Specifications will be generated by JS -->
+            </div>
+            
+            <div class="product-actions">
+                <div class="quantity-selector">
+                    <button class="quantity-btn" id="decreaseBtn">-</button>
+                    <input type="number" class="quantity-input" id="quantityInput" value="1" min="1">
+                    <button class="quantity-btn" id="increaseBtn">+</button>
+                </div>
+                <button class="action-btn add-to-cart-btn" id="addToCartBtn">Thêm vào giỏ</button>
+                <button class="action-btn buy-now-btn" id="buyNowBtn">Mua ngay</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Product Description with Accordion -->
+    <div class="product-description">
+        <div class="accordion-container" id="accordionContainer">
+            <!-- Accordion items will be generated by JS -->
+        </div>
+    </div>
+    
+    <!-- Product Reviews -->
+    <div class="product-reviews">
+        <div class="reviews-header">
+            <h2 class="reviews-title">Đánh giá sản phẩm</h2>
+            <div class="rating-summary">
+                <span class="average-rating">4.8</span>
+                <div class="stars">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                <span class="review-count">(128 đánh giá)</span>
+            </div>
+        </div>
+        
+        <div class="review-item">
+            <div class="review-header">
+                <span class="reviewer-name">Nguyễn Thị Anh</span>
+                <span class="review-date">2 ngày trước</span>
+            </div>
+            <div class="review-stars">
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+            </div>
+            <p class="review-text">Sản phẩm rất tốt, mèo nhà mình rất thích. Đóng gói đẹp, giao hàng nhanh chóng!</p>
+        </div>
+        
+        <div class="review-item">
+            <div class="review-header">
+                <span class="reviewer-name">Trần Văn Bình</span>
+                <span class="review-date">1 tuần trước</span>
+            </div>
+            <div class="review-stars">
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+            </div>
+            <p class="review-text">Chất lượng sản phẩm cao, giá cả hợp lý. Sẽ mua lại!</p>
+        </div>
+        
+        <div class="review-item">
+            <div class="review-header">
+                <span class="reviewer-name">Lê Thị Cẩm</span>
+                <span class="review-date">2 tuần trước</span>
+            </div>
+            <div class="review-stars">
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+                <span class="star">⭐</span>
+            </div>
+            <p class="review-text">Mèo con nhà mình ăn rất ngon, tăng cân đều. Cảm ơn shop!</p>
+        </div>
+    </div>
+    
+    <!-- FOOTER -->
+    <footer class="footer-section">
+      <div class="footer-container">
+        <!-- Cột 1: Logo + Tên shop + Thông tin công ty -->
+        <div class="footer-col shop-info">
+          <img src="../../image/logo.png" alt="Milk Cat" class="footer-logo">
+          <div class="footer-shop-name">Milk Cat</div>
+          <div class="company-address">123 Đường Mèo Yêu, Phường Bến Nghé<br>Quận 1, TP.HCM</div>
+          <div class="company-phone">Hotline: <a href="tel:0901234567">0901 234 567</a></div>
+        </div>
+        <!-- Cột 2: Thông tin sản phẩm -->
+        <div class="footer-col contact-info">
+          <h4>Thông tin</h4>
+          <div class="footer-contact-item"><a href="../menu/thucan.html">Thức ăn cho mèo</a></div>
+          <div class="footer-contact-item"><a href="../menu/spa.html">Dịch vụ Spa</a></div>
+          <div class="footer-contact-item"><a href="../menu/thoitrang.html">Thời trang mèo</a></div>
+          <div class="footer-contact-item"><a href="../menu/phukien.html">Phụ kiện</a></div>
+          <div class="footer-contact-item"><a href="../menu/tintuc.html">Tin tức</a></div>
+        </div>
+        <!-- Cột 3: Chính sách -->
+        <div class="footer-col footer-policy">
+          <h4>Chính sách</h4>
+          <ul>
+            <li><a href="#">Chính sách bảo mật</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+            <li><a href="#">Chính sách bảo hành</a></li>
+          </ul>
+        </div>
+        <!-- Cột 4: Mạng xã hội + Map -->
+        <div class="footer-col footer-social-map">
+          <h4>Kết nối với chúng tôi</h4>
+          <div class="footer-social-icons">
+            <a href="https://facebook.com" target="_blank" class="footer-social-icon" title="Facebook">
+              <!-- Facebook SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#1877F2"/><path d="M21.5 16H18V27H14V16H11V12.5H14V10.5C14 8.57 15.57 7 17.5 7H21V10.5H18.5C18.22 10.5 18 10.72 18 11V12.5H21.5L21 16Z" fill="#fff"/></svg>
+            </a>
+            <a href="https://zalo.me" target="_blank" class="footer-social-icon" title="Zalo">
+              <!-- Zalo SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#0180DE"/><text x="8" y="21" font-size="10" fill="#fff" font-family="Arial">Zalo</text></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="footer-social-icon" title="TikTok">
+              <!-- TikTok SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#000"/><path d="M22 13.5V17C22 19.21 20.21 21 18 21C15.79 21 14 19.21 14 17C14 14.79 15.79 13 18 13C18.34 13 18.67 13.04 19 13.09V15.5H20.5V11H17.5V12.5H19V13.09C18.67 13.04 18.34 13 18 13C15.24 13 13 15.24 13 18C13 20.76 15.24 23 18 23C20.76 23 23 20.76 23 18V13.5H22Z" fill="#fff"/></svg>
+            </a>
+            <a href="tel:0901234567" class="footer-social-icon" title="Hotline">
+              <!-- Phone SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.5 20.5C21.5 19.5 20.5 19 19.5 19.5C18.5 20 17.5 21 16.5 20.5C15.5 20 13.5 18 13 17C12.5 16 13.5 15 14 14C14.5 13 14 12 13.5 11C13 10 12.5 9 11.5 9C10.5 9 9 10.5 9 12.5C9 18.5 13.5 23 19.5 23C21.5 23 23 21.5 23 20.5C23 19.5 22.5 20.5 22.5 20.5Z" fill="#fff"/></svg>
+            </a>
+          </div>
+          <div class="footer-map">
+            <iframe src="https://www.google.com/maps?q=10.7769,106.7009&z=15&output=embed" width="100%" height="90" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        © Bản quyền thuộc về Milk Cat Shop
+      </div>
+    </footer>
+    
+    <script type="module" src="../../JS/modules/productDetail.js"></script>
+</body>
+</html>

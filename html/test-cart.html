@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Giỏ Hàng</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .cart-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .product-info {
+            flex: 1;
+        }
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Giỏ Hàng</h1>
+        
+        <div class="test-section">
+            <h3>📊 Thông tin giỏ hàng hiện tại</h3>
+            <div id="cartInfo" class="cart-info">
+                Đang tải...
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>➕ Thêm sản phẩm test</h3>
+            <button class="btn" onclick="addTestProduct(1)">Thêm Sản phẩm 1</button>
+            <button class="btn" onclick="addTestProduct(2)">Thêm Sản phẩm 2</button>
+            <button class="btn" onclick="addTestProduct(3)">Thêm Sản phẩm 3</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>🗑️ Quản lý giỏ hàng</h3>
+            <button class="btn" onclick="clearCart()">Xóa tất cả</button>
+            <button class="btn" onclick="showCartModal()">Mở Modal Giỏ Hàng</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>📋 Danh sách sản phẩm trong giỏ hàng</h3>
+            <div id="cartItems">
+                Đang tải...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hàm cập nhật thông tin giỏ hàng
+        function updateCartInfo() {
+            const cart = JSON.parse(localStorage.getItem('milkcat_cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('cartInfo').innerHTML = `
+                <strong>Số lượng sản phẩm:</strong> ${cart.length}<br>
+                <strong>Tổng số lượng:</strong> ${totalItems}<br>
+                <strong>Tổng tiền:</strong> ${totalPrice.toLocaleString()}₫
+            `;
+            
+            // Cập nhật danh sách sản phẩm
+            if (cart.length === 0) {
+                document.getElementById('cartItems').innerHTML = '<p>Giỏ hàng trống</p>';
+            } else {
+                document.getElementById('cartItems').innerHTML = cart.map(item => `
+                    <div class="product-item">
+                        <div class="product-info">
+                            <strong>${item.name}</strong><br>
+                            Giá: ${item.price.toLocaleString()}₫ x ${item.quantity}
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                            <button class="btn" onclick="removeItem(${item.id})" style="background: #dc3545;">Xóa</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        // Hàm thêm sản phẩm test
+        function addTestProduct(id) {
+            const testProducts = {
+                1: { id: 1, name: "Thức ăn mèo Premium", price: 150000, image: "test1.jpg" },
+                2: { id: 2, name: "Đồ chơi mèo", price: 50000, image: "test2.jpg" },
+                3: { id: 3, name: "Cát vệ sinh", price: 80000, image: "test3.jpg" }
+            };
+            
+            const product = testProducts[id];
+            const cart = JSON.parse(localStorage.getItem('milkcat_cart') || '[]');
+            
+            const existingItem = cart.find(item => item.id === product.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1,
+                    addedAt: new Date().toISOString()
+                });
+            }
+            
+            localStorage.setItem('milkcat_cart', JSON.stringify(cart));
+            updateCartInfo();
+            alert(`Đã thêm ${product.name} vào giỏ hàng!`);
+        }
+        
+        // Hàm cập nhật số lượng
+        function updateQuantity(productId, change) {
+            const cart = JSON.parse(localStorage.getItem('milkcat_cart') || '[]');
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex !== -1) {
+                cart[itemIndex].quantity += change;
+                
+                if (cart[itemIndex].quantity <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+                
+                localStorage.setItem('milkcat_cart', JSON.stringify(cart));
+                updateCartInfo();
+            }
+        }
+        
+        // Hàm xóa sản phẩm
+        function removeItem(productId) {
+            const cart = JSON.parse(localStorage.getItem('milkcat_cart') || '[]');
+            const updatedCart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('milkcat_cart', JSON.stringify(updatedCart));
+            updateCartInfo();
+        }
+        
+        // Hàm xóa tất cả
+        function clearCart() {
+            localStorage.removeItem('milkcat_cart');
+            updateCartInfo();
+            alert('Đã xóa tất cả sản phẩm khỏi giỏ hàng!');
+        }
+        
+        // Hàm hiển thị modal giỏ hàng (đơn giản)
+        function showCartModal() {
+            const cart = JSON.parse(localStorage.getItem('milkcat_cart') || '[]');
+            if (cart.length === 0) {
+                alert('Giỏ hàng trống!');
+            } else {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                alert(`Giỏ hàng có ${totalItems} sản phẩm, tổng tiền: ${totalPrice.toLocaleString()}₫`);
+            }
+        }
+        
+        // Khởi tạo khi trang load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartInfo();
+        });
+    </script>
+</body>
+</html>

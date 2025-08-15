@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spa & Chăm Sóc - MilkCat Shop</title>
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/style.css">
+    <link rel="stylesheet" href="../../css/base/responsive.css">
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/navigation.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/cart.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/components/product-card.css">
+    <link rel="stylesheet" href="../../css/style.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 0123 456 789</span>
+                    <span><i class="fas fa-envelope"></i> info@milkcatshop.com</span>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="../../image/logo.png" alt="MilkCat Shop">
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li class="dropdown">
+                            <a href="#">Sản phẩm <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="thucan.html">Thức ăn</a></li>
+                                <li><a href="spa.html">Spa & Chăm sóc</a></li>
+                                <li><a href="thoitrang.html">Thời trang</a></li>
+                                <li><a href="phukien.html">Phụ kiện</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section spa-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Spa & Chăm Sóc Thú Cưng</h1>
+                <p>Dịch vụ spa chuyên nghiệp, chăm sóc toàn diện cho thú cưng của bạn</p>
+                <a href="#spa-services" class="cta-button">Khám phá ngay</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spa Services Section -->
+    <section id="spa-services" class="spa-services">
+        <div class="container">
+            <h2 class="section-title">Dịch Vụ Spa & Chăm Sóc</h2>
+            <div class="service-grid" id="spaProductGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-controls">
+                <button class="prev-btn" id="prevBtn">← Trước</button>
+                <span class="page-info" id="pageInfo">Trang 1</span>
+                <button class="next-btn" id="nextBtn">Sau →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-us">
+        <div class="container">
+            <h2 class="section-title">Tại Sao Chọn Chúng Tôi</h2>
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Chất Lượng Cao</h3>
+                    <p>Sử dụng các sản phẩm spa chất lượng cao, an toàn cho thú cưng</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Chuyên Gia Giàu Kinh Nghiệm</h3>
+                    <p>Đội ngũ nhân viên được đào tạo chuyên nghiệp, có kinh nghiệm chăm sóc thú cưng</p>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Chăm Sóc Tận Tâm</h3>
+                    <p>Mỗi thú cưng đều được chăm sóc với tình yêu thương và sự tận tâm</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container">
+            <h2 class="section-title">Đặt Lịch Spa</h2>
+            <div class="booking-form">
+                <form>
+                    <div class="form-group">
+                        <label for="petName">Tên thú cưng</label>
+                        <input type="text" id="petName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="petType">Loại thú cưng</label>
+                        <select id="petType" required>
+                            <option value="">Chọn loại thú cưng</option>
+                            <option value="dog">Chó</option>
+                            <option value="cat">Mèo</option>
+                            <option value="other">Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceType">Loại dịch vụ</label>
+                        <select id="serviceType" required>
+                            <option value="">Chọn dịch vụ</option>
+                            <option value="basic">Spa cơ bản</option>
+                            <option value="premium">Spa cao cấp</option>
+                            <option value="full">Spa toàn diện</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">Ngày hẹn</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Số điện thoại</label>
+                        <input type="tel" id="phoneNumber" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Đặt lịch ngay</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MilkCat Shop</h3>
+                    <p>Chăm sóc thú cưng của bạn với tình yêu thương và trách nhiệm</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="html/thucan.html">Thức ăn</a></li>
+                        <li><a href="html/spa.html">Spa & Chăm sóc</a></li>
+                        <li><a href="html/thoitrang.html">Thời trang</a></li>
+                        <li><a href="html/phukien.html">Phụ kiện</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                        <li><a href="#shipping">Chính sách vận chuyển</a></li>
+                        <li><a href="#return">Chính sách đổi trả</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Thông tin liên hệ</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</p>
+                    <p><i class="fas fa-phone"></i> 0123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@milkcatshop.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MilkCat Shop. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>Giỏ hàng</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-total">
+                <div class="total-info">
+                    <span>Tổng cộng:</span>
+                    <span id="cartTotal">0 ₫</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+    <script type="module" src="../../JS/main.js"></script>
+    <script type="module">
+        import { featuredProducts } from '../../JS/modules/productData.js';
+        import { renderProductCard } from '../../JS/modules/productCard.js';
+        import cartService from '../../JS/services/cartService.js';
+
+        // Filter spa products
+        const spaProducts = Object.values(featuredProducts).filter(product => 
+            product.category === 'spa'
+        );
+
+        const PRODUCTS_PER_PAGE = 6;
+        let currentPage = 0;
+
+        function renderSpaProducts(page = 0) {
+            const startIndex = page * PRODUCTS_PER_PAGE;
+            const endIndex = startIndex + PRODUCTS_PER_PAGE;
+            const productsToShow = spaProducts.slice(startIndex, endIndex);
+
+            const productGrid = document.getElementById('spaProductGrid');
+            productGrid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const productCard = renderProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            // Add event listeners for add to cart buttons
+            const addToCartButtons = productGrid.querySelectorAll('.add-to-cart-btn');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const productId = button.closest('.product-card').getAttribute('data-id');
+                    const product = featuredProducts[productId];
+                    if (product) {
+                        cartService.addToCart(product, 1);
+                    }
+                });
+            });
+
+            // Add event listeners for quick view
+            const productImages = productGrid.querySelectorAll('.product-img, .quick-view-btn');
+            productImages.forEach(element => {
+                element.addEventListener('click', () => {
+                    const productId = element.closest('.product-card').getAttribute('data-id');
+                    window.location.href = `../chitiet/product-detail.html?id=${productId}`;
+                });
+            });
+
+            updatePaginationButtons();
+        }
+
+        function updatePaginationButtons() {
+            const totalPages = Math.ceil(spaProducts.length / PRODUCTS_PER_PAGE);
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const pageInfo = document.getElementById('pageInfo');
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= totalPages - 1;
+            pageInfo.textContent = `Trang ${currentPage + 1} / ${totalPages}`;
+        }
+
+        function bindPaginationEvents() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 0) {
+                    currentPage--;
+                    renderSpaProducts(currentPage);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(spaProducts.length / PRODUCTS_PER_PAGE);
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    renderSpaProducts(currentPage);
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSpaProducts();
+            bindPaginationEvents();
+            console.log('✅ Trang Spa đã sẵn sàng với hiển thị sản phẩm động!');
+        });
+    </script>
+</body>
+</html>

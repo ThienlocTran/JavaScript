@@ -1,0 +1,389 @@
+/* sections/footer.css - Updated to fix CSS conflicts */
+
+/* Ensure footer stays at bottom */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* === FOOTER SECTION === */
+.footer-section {
+    background: #FFF0E1;
+    margin-top: 60px;
+    position: relative;
+    border-top: 3px solid #ff7e5f;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 50px 32px 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+/* === SHOP INFO COLUMN === */
+.footer-section .shop-info {
+    margin-left: 20pt !important;
+    padding-right: 20px !important;
+    border-right: 1px solid rgba(255, 126, 95, 0.2) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    z-index: auto !important;
+    text-align: left !important;
+}
+
+.footer-section .footer-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.2);
+    padding: 5px;
+    display: block;
+}
+
+.footer-section .footer-shop-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ff7e5f;
+    margin-bottom: 20px;
+    font-family: 'Poppins', sans-serif;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.footer-section .shop-info .company-info {
+    color: #8B4513;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.footer-section .shop-info .company-address {
+    color: #8B4513;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.footer-section .shop-info .company-phone {
+    color: #8B4513;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.footer-section .shop-info .company-phone a {
+    color: #ff7e5f;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 600;
+}
+
+.footer-section .shop-info .company-phone a:hover {
+    color: #d72660;
+}
+
+/* === CONTACT INFO COLUMN === */
+.contact-info {
+    padding: 0 30px;
+    text-align: center;
+    border-right: 1px solid rgba(255, 126, 95, 0.2);
+}
+
+.contact-info h4 {
+    color: #ff7e5f;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.contact-info h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: #ff7e5f;
+}
+
+.footer-contact-item {
+    margin-bottom: 15px;
+    color: #8B4513;
+    line-height: 1.5;
+}
+
+.footer-contact-item a {
+    color: #8B4513;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    display: block;
+    padding: 3px 0;
+}
+
+.footer-contact-item a:hover {
+    color: #ff7e5f;
+    padding-left: 8px;
+}
+
+/* === POLICY COLUMN === */
+.footer-policy {
+    padding: 0 30px;
+    text-align: center;
+    border-right: 1px solid rgba(255, 126, 95, 0.2);
+}
+
+.footer-policy h4 {
+    color: #ff7e5f;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.footer-policy h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: #ff7e5f;
+}
+
+.footer-policy ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-policy li {
+    margin-bottom: 12px;
+}
+
+.footer-policy a {
+    color: #8B4513;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    line-height: 1.5;
+}
+
+.footer-policy a:hover {
+    color: #ff7e5f;
+    padding-left: 8px;
+}
+
+/* === SOCIAL & MAP COLUMN === */
+.footer-social-map {
+    padding-left: 30px;
+    text-align: center;
+}
+
+.footer-social-map h4 {
+    color: #ff7e5f;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.footer-social-map h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 2px;
+    background: #ff7e5f;
+}
+
+.footer-social-icons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-social-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(255, 126, 95, 0.2);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.footer-social-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 126, 95, 0.3);
+}
+
+.footer-social-icon svg {
+    transition: transform 0.3s ease;
+}
+
+.footer-social-icon:hover svg {
+    transform: scale(1.1);
+}
+
+.footer-map {
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(255, 126, 95, 0.1);
+}
+
+.footer-map iframe {
+    width: 100%;
+    height: 150px;
+    border: none;
+    filter: contrast(1.1) saturate(1.1);
+}
+
+/* === COPYRIGHT === */
+.footer-copyright {
+    background: rgba(255, 126, 95, 0.1);
+    text-align: center;
+    padding: 20px;
+    margin: 30px 0 0;
+    color: #8B4513;
+    font-weight: 600;
+    border-top: 1px solid rgba(255, 126, 95, 0.2);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1200px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+        gap: 40px;
+        padding: 40px 24px 25px;
+    }
+}
+
+@media (max-width: 968px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        padding: 40px 20px 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 35px 16px 20px;
+    }
+    
+    .footer-section .shop-info {
+        text-align: center;
+        padding-right: 0;
+        margin-left: 0;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 126, 95, 0.2);
+        padding-bottom: 20px;
+        align-items: center;
+    }
+    
+    .footer-section .footer-logo {
+        margin: 0 auto 15px;
+    }
+    
+    .footer-section .footer-shop-name {
+        font-size: 1.8rem;
+        text-align: center;
+    }
+    
+    .footer-section .shop-info .company-address,
+    .footer-section .shop-info .company-phone {
+        text-align: center;
+    }
+    
+    .contact-info, 
+    .footer-policy,
+    .footer-social-map {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 126, 95, 0.2);
+        padding-bottom: 20px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    
+    .footer-social-map {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+    
+    .footer-social-icons {
+        justify-content: center;
+    }
+    
+    .footer-copyright {
+        margin: 25px 0 0;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        padding: 30px 12px 15px;
+        gap: 25px;
+    }
+    
+    .footer-section .footer-logo {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .footer-section .footer-shop-name {
+        font-size: 1.6rem;
+    }
+    
+    .contact-info h4,
+    .footer-policy h4,
+    .footer-social-map h4 {
+        font-size: 1rem;
+    }
+    
+    .footer-map iframe {
+        height: 120px;
+    }
+}

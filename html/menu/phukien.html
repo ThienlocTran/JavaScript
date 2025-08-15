@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phụ Kiện Thú Cưng - MilkCat Shop</title>
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/style.css">
+    <link rel="stylesheet" href="../../css/base/responsive.css">
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/navigation.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/cart.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/components/product-card.css">
+    <link rel="stylesheet" href="../../css/style.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 0123 456 789</span>
+                    <span><i class="fas fa-envelope"></i> info@milkcatshop.com</span>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="../../image/logo.png" alt="MilkCat Shop">
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li class="dropdown">
+                            <a href="#">Sản phẩm <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="thucan.html">Thức ăn</a></li>
+                                <li><a href="spa.html">Spa & Chăm sóc</a></li>
+                                <li><a href="thoitrang.html">Thời trang</a></li>
+                                <li><a href="phukien.html">Phụ kiện</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section accessories-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Phụ Kiện Thú Cưng</h1>
+                <p>Bộ sưu tập phụ kiện đa dạng, chất lượng cao cho thú cưng của bạn</p>
+                <a href="#featured-accessories" class="cta-button">Khám phá ngay</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accessories Categories -->
+    <section class="accessories-categories">
+        <div class="container">
+            <h2 class="section-title">Danh Mục Phụ Kiện</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Đồ dùng nhà</h3>
+                    <p>Chuồng, giường, khay vệ sinh</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Đồ ăn uống</h3>
+                    <p>Bát ăn, bình nước, khay đựng</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <h3>Đồ chơi</h3>
+                    <p>Bóng, chuột, xương gặm</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-walking"></i>
+                    </div>
+                    <h3>Dây dắt & Vòng cổ</h3>
+                    <p>Dây dắt, vòng cổ, thẻ tên</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Accessories Section -->
+    <section id="featured-accessories" class="featured-accessories">
+        <div class="container">
+            <h2 class="section-title">Phụ Kiện Nổi Bật</h2>
+            <div class="product-grid" id="accessoriesProductGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-controls">
+                <button class="prev-btn" id="prevBtn">← Trước</button>
+                <span class="page-info" id="pageInfo">Trang 1</span>
+                <button class="next-btn" id="nextBtn">Sau →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Care Tips Section -->
+    <section class="care-tips">
+        <div class="container">
+            <h2 class="section-title">Mẹo Chăm Sóc</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3>Vệ sinh phụ kiện</h3>
+                    <p>Thường xuyên vệ sinh bát ăn, đồ chơi và chuồng để đảm bảo sức khỏe cho thú cưng</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>An toàn khi sử dụng</h3>
+                    <p>Chọn phụ kiện phù hợp với kích thước và độ tuổi của thú cưng để tránh nguy hiểm</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Chất lượng cao</h3>
+                    <p>Ưu tiên chọn phụ kiện chất lượng cao, bền bỉ để tiết kiệm chi phí lâu dài</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Đăng ký nhận tin</h2>
+                <p>Nhận thông tin về sản phẩm mới và khuyến mãi đặc biệt</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Nhập email của bạn" required>
+                    <button type="submit">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MilkCat Shop</h3>
+                    <p>Chăm sóc thú cưng của bạn với tình yêu thương và trách nhiệm</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="html/thucan.html">Thức ăn</a></li>
+                        <li><a href="html/spa.html">Spa & Chăm sóc</a></li>
+                        <li><a href="html/thoitrang.html">Thời trang</a></li>
+                        <li><a href="html/phukien.html">Phụ kiện</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                        <li><a href="#shipping">Chính sách vận chuyển</a></li>
+                        <li><a href="#return">Chính sách đổi trả</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Thông tin liên hệ</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</p>
+                    <p><i class="fas fa-phone"></i> 0123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@milkcatshop.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MilkCat Shop. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>Giỏ hàng</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-total">
+                <div class="total-info">
+                    <span>Tổng cộng:</span>
+                    <span id="cartTotal">0 ₫</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+    <script type="module" src="../../JS/main.js"></script>
+    <script type="module">
+        import { featuredProducts } from '../../JS/modules/productData.js';
+        import { renderProductCard } from '../../JS/modules/productCard.js';
+        import cartService from '../../JS/services/cartService.js';
+
+        // Filter accessories products
+        const accessoriesProducts = Object.values(featuredProducts).filter(product => 
+            product.category === 'phukien'
+        );
+
+        const PRODUCTS_PER_PAGE = 6;
+        let currentPage = 0;
+
+        function renderAccessoriesProducts(page = 0) {
+            const startIndex = page * PRODUCTS_PER_PAGE;
+            const endIndex = startIndex + PRODUCTS_PER_PAGE;
+            const productsToShow = accessoriesProducts.slice(startIndex, endIndex);
+
+            const productGrid = document.getElementById('accessoriesProductGrid');
+            productGrid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const productCard = renderProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            // Add event listeners for add to cart buttons
+            const addToCartButtons = productGrid.querySelectorAll('.add-to-cart-btn');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const productId = button.closest('.product-card').getAttribute('data-id');
+                    const product = featuredProducts[productId];
+                    if (product) {
+                        cartService.addToCart(product, 1);
+                    }
+                });
+            });
+
+            // Add event listeners for quick view
+            const productImages = productGrid.querySelectorAll('.product-img, .quick-view-btn');
+            productImages.forEach(element => {
+                element.addEventListener('click', () => {
+                    const productId = element.closest('.product-card').getAttribute('data-id');
+                    window.location.href = `../chitiet/product-detail.html?id=${productId}`;
+                });
+            });
+
+            updatePaginationButtons();
+        }
+
+        function updatePaginationButtons() {
+            const totalPages = Math.ceil(accessoriesProducts.length / PRODUCTS_PER_PAGE);
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const pageInfo = document.getElementById('pageInfo');
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= totalPages - 1;
+            pageInfo.textContent = `Trang ${currentPage + 1} / ${totalPages}`;
+        }
+
+        function bindPaginationEvents() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 0) {
+                    currentPage--;
+                    renderAccessoriesProducts(currentPage);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(accessoriesProducts.length / PRODUCTS_PER_PAGE);
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    renderAccessoriesProducts(currentPage);
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderAccessoriesProducts();
+            bindPaginationEvents();
+            console.log('✅ Trang Phụ kiện đã sẵn sàng với hiển thị sản phẩm động!');
+        });
+    </script>
+</body>
+</html>

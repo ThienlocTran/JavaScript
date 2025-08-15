@@ -1,0 +1,9 @@
+Fonts used in this design:
+
+Font: Baloo 2
+Author: Ek Type
+Url: https://fonts.google.com/specimen/Baloo+2
+
+Font: Nunito
+Author: Vernon Adams,Cyreal
+Url: https://fonts.google.com/specimen/Nunito

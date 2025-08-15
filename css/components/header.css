@@ -1,0 +1,205 @@
+/* Header chính */
+.main-header {
+  background: #FFF0E1;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.header-main { /* compatibility for menu pages */
+  background: #FFF0E1;
+}
+.header-top { /* compatibility for menu pages */
+  background: #FFF0E1;
+  color: #333;
+  font-size: 14px;
+}
+.header-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90px;
+  padding: 0 32px;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.logo-img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px #ffd6c050;
+}
+/* compatibility: menu pages use .logo img instead of .logo-img */
+.logo img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px #ffd6c050;
+}
+.shop-name {
+  font-size: 2.3rem;
+  font-weight: 800;
+  margin-left: 12px;
+  background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: 1px;
+  display: inline-block;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 24px;
+  padding: 6px 16px;
+  box-shadow: 0 2px 8px #ffd6c030;
+  margin-right: 8px;
+}
+.search-box input[type="text"] {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 8px 0;
+  width: 130px;
+  font-size: 1rem;
+  color: #333;
+}
+.search-btn {
+  background: none;
+  border: none;
+  color: #ff7e5f;
+  font-size: 1.2rem;
+  cursor: pointer;
+  margin-left: 6px;
+  padding: 4px 8px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.search-btn:hover {
+  background: #ffe0e9;
+}
+@media (max-width: 900px) {
+  .header-container {
+    flex-direction: column;
+    height: auto;
+    padding: 12px 8px;
+    gap: 10px;
+  }
+  .header-left {
+    gap: 8px;
+  }
+  .logo-img {
+    width: 40px;
+    height: 40px;
+  }
+  .shop-name {
+    font-size: 1.3rem;
+  }
+  .search-box input[type="text"] {
+    width: 90px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Layout container: compatibility for menu pages using .header-main > .container */
+.header-container,
+.header-main > .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 90px;
+  padding: 0 32px;
+}
+
+/* User info styles */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  border-radius: 25px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.user-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 14px;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: #ff7e5f;
+  cursor: pointer;
+  font-size: 12px;
+  text-decoration: underline;
+  transition: color 0.2s;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.logout-btn:hover {
+  color: #dd2476;
+  background: rgba(255, 126, 95, 0.1);
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .user-info {
+    padding: 6px 12px;
+  }
+  
+  .user-avatar {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .user-name {
+    font-size: 12px;
+  }
+  
+  .logout-btn {
+    font-size: 11px;
+  }
+} 

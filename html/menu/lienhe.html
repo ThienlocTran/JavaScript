@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liên Hệ - MilkCat Shop</title>
+    <!-- Base styles -->
+    <link rel="stylesheet" href="../css/base/style.css">
+    <link rel="stylesheet" href="../css/base/responsive.css">
+    <!-- Component styles -->
+    <link rel="stylesheet" href="../css/components/header.css">
+    <link rel="stylesheet" href="../css/components/navigation.css">
+    <link rel="stylesheet" href="../css/components/buttons.css">
+    <link rel="stylesheet" href="../css/components/cart.css">
+    <link rel="stylesheet" href="../css/components/product-card.css">
+    <!-- Section styles -->
+    <link rel="stylesheet" href="../css/sections/banner.css">
+    <link rel="stylesheet" href="../css/sections/about.css">
+    <link rel="stylesheet" href="../css/sections/service-shortcuts.css">
+    <link rel="stylesheet" href="../css/sections/featured-products.css">
+    <link rel="stylesheet" href="../css/sections/newsletter.css">
+    <link rel="stylesheet" href="../css/sections/footer.css">
+    <link rel="stylesheet" href="../css/sections/contact.css">
+    <link rel="stylesheet" href="../css/components/login-modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+            <!-- Bên trái: Logo + Tên shop -->
+            <div class="header-left">
+                <img src="../image/logo.png" alt="Milk Cat Logo" class="logo-img" />
+                <span class="shop-name">Milk Cat</span>
+            </div>
+            <!-- Chính giữa: Menu điều hướng -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html">Trang chủ</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle">Dịch vụ sản phẩm</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="thucan.html">Thức ăn</a></li>
+                            <li><a href="spa.html">Spa</a></li>
+                            <li><a href="thoitrang.html">Thời Trang</a></li>
+                            <li><a href="phukien.html">Phụ kiện</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="tintuc.html">Tin tức</a></li>
+                    <li><a href="lienhe.html">Liên Hệ</a></li>
+                </ul>
+            </nav>
+            <!-- Bên phải: Tìm kiếm + Giỏ hàng + Đăng nhập/Đăng ký -->
+            <div class="header-right">
+                <form class="search-box">
+                    <input type="text" placeholder="Tìm kiếm sản phẩm..." />
+                    <button type="submit" class="search-btn" aria-label="Tìm kiếm"><span class="search-icon">🔍</span></button>
+                </form>
+                <button class="cart-btn" aria-label="Giỏ hàng">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="btn btn-login">Đăng nhập</button>
+                <button class="btn btn-register">Đăng ký</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER với 7 ảnh đẹp -->
+    <section class="main-banner">
+        <div class="banner-slider-wrapper">
+            <div class="banner-slide active">
+                <img src="../image/banner/banner1.jpg" alt="Liên hệ MilkCat Shop" />
+                <div class="banner-overlay">
+                    <h2>Liên Hệ Với MilkCat Shop</h2>
+                    <p>Chúng tôi sẵn sàng tư vấn và hỗ trợ 24/7</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+                <img src="../image/banner/banner2.jpg" alt="Tư vấn chuyên nghiệp" />
+                <div class="banner-overlay">
+                    <h2>Tư Vấn Chuyên Nghiệp</h2>
+                    <p>Đội ngũ chuyên gia giàu kinh nghiệm trong chăm sóc mèo</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+                <img src="../image/banner/banner3.jpg" alt="Hỗ trợ khách hàng" />
+                <div class="banner-overlay">
+                    <h2>Hỗ Trợ Khách Hàng</h2>
+                    <p>Giải đáp mọi thắc mắc về sản phẩm và dịch vụ</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+                <img src="../image/banner/banner4.jpg" alt="Giao hàng toàn quốc" />
+                <div class="banner-overlay">
+                    <h2>Giao Hàng Toàn Quốc</h2>
+                    <p>Dịch vụ giao hàng nhanh chóng và an toàn</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+                <img src="../image/banner/banner5.jpg" alt="Bảo hành chất lượng" />
+                <div class="banner-overlay">
+                    <h2>Bảo Hành Chất Lượng</h2>
+                    <p>Cam kết chất lượng và dịch vụ sau bán hàng</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+                <img src="../image/banner/banner6.jpg" alt="Cộng đồng yêu mèo" />
+                <div class="banner-overlay">
+                    <h2>Cộng Đồng Yêu Mèo</h2>
+                    <p>Kết nối với những người yêu mèo trên toàn quốc</p>
+                </div>
+            </div>
+            <div class="banner-slide">
+                <img src="../image/banner/banner7.jpg" alt="Chia sẻ kinh nghiệm" />
+                <div class="banner-overlay">
+                    <h2>Chia Sẻ Kinh Nghiệm</h2>
+                    <p>Học hỏi và chia sẻ kinh nghiệm chăm sóc mèo</p>
+                </div>
+            </div>
+            <button class="banner-slider-btn prev" aria-label="Trước">&#10094;</button>
+            <button class="banner-slider-btn next" aria-label="Sau">&#10095;</button>
+        </div>
+    </section>
+
+    <!-- ABOUT CONTACT -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>Liên Hệ Với Chúng Tôi</h2>
+            <p>MilkCat Shop luôn sẵn sàng lắng nghe và hỗ trợ khách hàng. Đội ngũ chuyên gia của chúng tôi sẽ tư vấn chi tiết về sản phẩm, dịch vụ và cách chăm sóc tốt nhất cho boss mèo của bạn. Hãy liên hệ với chúng tôi qua các kênh dưới đây.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT INFO -->
+    <section class="service-shortcuts">
+        <h2 class="service-shortcuts__title">THÔNG TIN LIÊN HỆ</h2>
+        <div class="service-shortcuts__container">
+            <div class="service-block contact-info-block">
+                <div class="contact-icon">📞</div>
+                <div class="contact-details">
+                    <h4>Hotline</h4>
+                    <p><a href="tel:0901234567">0901 234 567</a></p>
+                    <small>Hỗ trợ 24/7</small>
+                </div>
+            </div>
+            <div class="service-block contact-info-block">
+                <div class="contact-icon">📧</div>
+                <div class="contact-details">
+                    <h4>Email</h4>
+                    <p><a href="mailto:info@milkcatshop.com">info@milkcatshop.com</a></p>
+                    <small>Phản hồi trong 24h</small>
+                </div>
+            </div>
+            <div class="service-block contact-info-block">
+                <div class="contact-icon">📍</div>
+                <div class="contact-details">
+                    <h4>Địa chỉ</h4>
+                    <p>123 Đường Mèo Yêu<br>Quận 1, TP.HCM</p>
+                    <small>Mở cửa: 8:00 - 22:00</small>
+                </div>
+            </div>
+            <div class="service-block contact-info-block">
+                <div class="contact-icon">💬</div>
+                <div class="contact-details">
+                    <h4>Zalo/Facebook</h4>
+                    <p>Chat trực tiếp</p>
+                    <small>Phản hồi tức thời</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="featured-products" id="contact-form">
+        <div class="container">
+            <div class="featured-title-wrapper">
+                <h2 class="featured-title">Gửi Tin Nhắn Cho Chúng Tôi</h2>
+            </div>
+            <div class="contact-form-wrapper">
+                <form class="contact-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fullname">Họ và tên *</label>
+                            <input type="text" id="fullname" name="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Chủ đề</label>
+                            <select id="subject" name="subject">
+                                <option value="">Chọn chủ đề</option>
+                                <option value="product">Hỏi về sản phẩm</option>
+                                <option value="service">Hỏi về dịch vụ</option>
+                                <option value="order">Theo dõi đơn hàng</option>
+                                <option value="complaint">Khiếu nại</option>
+                                <option value="other">Khác</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Tin nhắn *</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Nhập nội dung tin nhắn của bạn..."></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" name="newsletter" value="1">
+                            <span class="checkmark"></span>
+                            Tôi muốn nhận tin tức và khuyến mãi từ MilkCat Shop
+                        </label>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP SECTION -->
+    <section class="contact-map">
+        <div class="container">
+            <h2>Tìm Đường Đến Cửa Hàng</h2>
+            <div class="map-wrapper">
+                <iframe src="https://www.google.com/maps?q=10.7769,106.7009&z=15&output=embed" width="100%" height="450" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="map-info">
+                <div class="map-info-item">
+                    <h4>📍 Địa chỉ cụ thể</h4>
+                    <p>123 Đường Mèo Yêu, Phường Bến Nghé, Quận 1, TP.HCM</p>
+                </div>
+                <div class="map-info-item">
+                    <h4>🚗 Hướng dẫn đi lại</h4>
+                    <p>Gần chợ Bến Thành, cách ga tàu điện ngầm 200m. Có bãi đỗ xe miễn phí.</p>
+                </div>
+                <div class="map-info-item">
+                    <h4>⏰ Giờ mở cửa</h4>
+                    <p>Thứ 2 - CN: 8:00 - 22:00<br>Nghỉ các ngày lễ tết</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="newsletter" id="newsletter">
+        <h2>ĐĂNG KÝ NHẬN TIN TỨC</h2>
+        <div class="newsletter-desc">Đăng ký email để nhận thông tin khuyến mãi và tin tức mới nhất</div>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Nhập địa chỉ email" required>
+            <button type="submit">ĐĂNG KÝ</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+        <div class="footer-container">
+            <!-- Cột 1: Logo + Tên shop -->
+            <div class="footer-col shop-info">
+                <img src="../image/logo.png" alt="Milk Cat" class="footer-logo">
+                <div class="footer-shop-name">Milk Cat</div>
+            </div>
+            <!-- Cột 2: Thông tin liên hệ -->
+            <div class="footer-col contact-info">
+                <div class="footer-contact-item"><span class="footer-contact-icon">📞</span> <a href="tel:0901234567">0901 234 567</a></div>
+                <div class="footer-contact-item"><span class="footer-contact-icon">📍</span> 123 Đường Mèo Yêu, Quận 1, TP.HCM</div>
+            </div>
+            <!-- Cột 3: Chính sách -->
+            <div class="footer-col footer-policy">
+                <h4>Chính sách</h4>
+                <ul>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách đổi trả</a></li>
+                    <li><a href="#">Chính sách bảo hành</a></li>
+                </ul>
+            </div>
+            <!-- Cột 4: Mạng xã hội + Map -->
+            <div class="footer-col footer-social-map">
+                <div class="footer-social-icons">
+                    <a href="https://facebook.com" target="_blank" class="footer-social-icon" title="Facebook">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#1877F2"/><path d="M21.5 16H18V27H14V16H11V12.5H14V10.5C14 8.57 15.57 7 17.5 7H21V10.5H18.5C18.22 10.5 18 10.72 18 11V12.5H21.5L21 16Z" fill="#fff"/></svg>
+                    </a>
+                    <a href="https://zalo.me" target="_blank" class="footer-social-icon" title="Zalo">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#0180DE"/><text x="8" y="21" font-size="10" fill="#fff" font-family="Arial">Zalo</text></svg>
+                    </a>
+                    <a href="https://tiktok.com" target="_blank" class="footer-social-icon" title="TikTok">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#000"/><path d="M22 13.5V17C22 19.21 20.21 21 18 21C15.79 21 14 19.21 14 17C14 14.79 15.79 13 18 13C18.34 13 18.67 13.04 19 13.09V15.5H20.5V11H17.5V12.5H19V13.09C18.67 13.04 18.34 13 18 13C15.24 13 13 15.24 13 18C13 20.76 15.24 23 18 23C20.76 23 23 20.76 23 18V13.5H22Z" fill="#fff"/></svg>
+                    </a>
+                    <a href="tel:0901234567" class="footer-social-icon" title="Hotline">
+                        <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.5 20.5C21.5 19.5 20.5 19 19.5 19.5C18.5 20 17.5 21 16.5 20.5C15.5 20 13.5 18 13 17C12.5 16 13.5 15 14 14C14.5 13 14 12 13.5 11C13 10 12.5 9 11.5 9C10.5 9 9 10.5 9 12.5C9 18.5 13.5 23 19.5 23C21.5 23 23 21.5 23 20.5C23 19.5 22.5 20.5 22.5 20.5Z" fill="#fff"/></svg>
+                    </a>
+                </div>
+                <div class="footer-map">
+                    <iframe src="https://www.google.com/maps?q=10.7769,106.7009&z=15&output=embed" width="100%" height="90" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            © Bản quyền thuộc về Milk Cat Shop
+        </div>
+    </footer>
+
+    <script type="module" src="../../JS/main.js"></script>
+</body>
+</html>

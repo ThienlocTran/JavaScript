@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MilkCat Shop - Cửa hàng mèo</title>
+    <!-- Base styles -->
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/style.css">
+    <link rel="stylesheet" href="../../css/base/responsive.css">
+    <!-- Component styles -->
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/navigation.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/cart.css">
+    <link rel="stylesheet" href="../../css/components/product-card.css">
+
+    <!-- Section styles -->
+    <link rel="stylesheet" href="../../css/sections/banner.css">
+    <link rel="stylesheet" href="../../css/sections/about.css">
+    <link rel="stylesheet" href="../../css/sections/service-shortcuts.css">
+    <link rel="stylesheet" href="../../css/sections/featured-products.css">
+    <link rel="stylesheet" href="../../css/sections/service-products.css?v=3">
+    <link rel="stylesheet" href="../../css/sections/newsletter.css">
+    <link rel="stylesheet" href="../../css/sections/footer.css?v=2">
+ 
+ 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+      <div class="header-container">
+        <!-- Bên trái: Logo + Tên shop -->
+        <div class="header-left">
+          <img src="../../image/logo.png" alt="Milk Cat Logo" class="logo-img" />
+          <span class="shop-name">Milk Cat</span>
+        </div>
+        <!-- Chính giữa: Menu điều hướng -->
+        <nav class="main-nav">
+          <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">Dịch vụ sản phẩm</a>
+              <ul class="dropdown-menu">
+                <li><a href="thucan.html">Thức ăn</a></li>
+                <li><a href="spa.html">Spa</a></li>
+                <li><a href="thoitrang.html">Thời Trang</a></li>
+                <li><a href="phukien.html">Phụ kiện</a></li>
+              </ul>
+            </li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên Hệ</a></li>
+          </ul>
+        </nav>
+        <!-- Bên phải: Tìm kiếm + Giỏ hàng + Đăng nhập/Đăng ký -->
+        <div class="header-right">
+          <form class="search-box">
+            <input type="text" placeholder="Tìm kiếm sản phẩm..." />
+            <button type="submit" class="search-btn" aria-label="Tìm kiếm"><span class="search-icon">🔍</span></button>
+          </form>
+          <button class="cart-btn" aria-label="Giỏ hàng">
+            <span class="cart-icon">🛒</span>
+            <span class="cart-count" id="cart-count">0</span>
+          </button>
+          <div class="auth-buttons" id="authButtons">
+            <button class="btn btn-login">Đăng nhập</button>
+            <button class="btn btn-register">Đăng ký</button>
+          </div>
+          <div class="user-info" id="userInfo" style="display: none;">
+            <div class="user-avatar">🐱</div>
+            <span class="user-name" id="userName">User</span>
+            <button class="logout-btn" id="logoutBtn">Đăng xuất</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- BANNER -->
+    <section class="main-banner">
+      <div class="banner-slider-wrapper">
+        <div class="banner-slide active">
+          <img src="../../image/banner/banner1.jpg" alt="Mèo dễ thương 1" />
+          <div class="banner-overlay">
+            <h2>Chào mừng đến với Milk Cat</h2>
+            <p>Thế giới sản phẩm & dịch vụ dành riêng cho Boss Mèo</p>
+          </div>
+        </div>
+        <div class="banner-slide">
+          <img src="../../image/banner/banner2.jpg" alt="Mèo dễ thương 2" />
+          <div class="banner-overlay">
+            <h2>Chăm sóc toàn diện</h2>
+            <p>Thức ăn, spa, thời trang, phụ kiện cho mèo yêu</p>
+          </div>
+        </div>
+        <div class="banner-slide">
+          <img src="../../image/banner/banner3.jpg" alt="Mèo dễ thương 3" />
+          <div class="banner-overlay">
+            <h2>Ưu đãi hấp dẫn mỗi ngày</h2>
+            <p>Đăng ký nhận tin để không bỏ lỡ khuyến mãi</p>
+          </div>
+        </div>
+        <button class="banner-slider-btn prev" aria-label="Trước">&#10094;</button>
+        <button class="banner-slider-btn next" aria-label="Sau">&#10095;</button>
+      </div>
+    </section>
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>Chúng tôi là ai?</h2>
+            <p>MilkCat Shop là cửa hàng chuyên cung cấp thức ăn, phụ kiện, spa và thời trang cho mèo. Sứ mệnh của chúng tôi là mang đến cho các "boss" những sản phẩm và dịch vụ tốt nhất.</p>
+        </div>
+    </section>
+    <!-- SERVICE SHORTCUTS -->
+    <section class="service-shortcuts">
+        <h2 class="service-shortcuts__title">DỊCH VỤ CHÚNG TÔI CUNG CẤP</h2>
+        <div class="service-shortcuts__container">
+            <div class="service-block">
+                                  <a href="thucan.html" class="service-img-btn">
+                    <img src="../../image/thucan/vn-11134207-7ras8-m5xttkztcfo7e2.webp" alt="Thức ăn cho mèo">
+                </a>
+                <span class="service-label">Thức ăn cho mèo</span>
+            </div>
+            <div class="service-block">
+                                  <a href="phukien.html" class="service-img-btn">
+                    <img src="../../image/phukien/phukien1.webp" alt="Phụ kiện cho mèo">
+                </a>
+                <span class="service-label">Phụ kiện cho mèo</span>
+            </div>
+            <div class="service-block">
+                                  <a href="thoitrang.html" class="service-img-btn">
+                    <img src="../../image/thoitrang/quanao1.webp" alt="Thời trang cho mèo">
+                </a>
+                <span class="service-label">Thời trang cho mèo</span>
+            </div>
+            <div class="service-block">
+                                  <a href="spa.html" class="service-img-btn">
+                    <img src="../../image/spa/MeoSPa1.jpg" alt="Spa cho mèo">
+                </a>
+                <span class="service-label">Spa cho mèo</span>
+            </div>
+        </div>
+    </section>
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured-products" id="featured-products">
+      <div class="container">
+        <div class="featured-title-wrapper">
+          <h2 class="featured-title">Sản phẩm Nổi bật</h2>
+        </div>
+        <div class="category-filters">
+          <button class="filter-btn active" data-category="thucan">Thức ăn</button>
+          <button class="filter-btn" data-category="spa">Spa</button>
+          <button class="filter-btn" data-category="thoitrang">Thời Trang</button>
+          <button class="filter-btn" data-category="phukien">Phụ Kiện</button>
+        </div>
+        <div class="product-slider">
+          <button class="slider-btn prev" aria-label="Trước">&#10094;</button>
+          <div class="product-list"></div>
+          <button class="slider-btn next" aria-label="Sau">&#10095;</button>
+        </div>
+      </div>
+    </section>
+    
+  
+ 
+    <!-- SERVICE BY TYPE: Sản phẩm Theo Dịch Vụ (mẫu Thức ăn) -->
+    <section class="service-by-type" id="service-by-type">
+      <div class="container">
+        <h2 class="service-by-type__title">Sản phẩm Theo Dịch Vụ</h2>
+        <div class="service-by-type__tabs">
+          <button class="service-tab active" data-service="thucan">Thức Ăn</button>
+          <button class="service-tab" data-service="spa">Spa</button>
+          <button class="service-tab" data-service="thoitrang">Thời Trang</button>
+          <button class="service-tab" data-service="phukien">Phụ Kiện</button>
+        </div>
+     
+        <div class="service-by-type__slider">
+          <button class="slider-btn prev" aria-label="Trước">&#10094;</button>
+          <div class="service-product-list">
+            <!-- 4 sản phẩm sẽ được render ở đây bằng JS -->
+          </div>
+          <button class="slider-btn next" aria-label="Sau">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWS SECTION: Tin tức -->
+    <section class="news-section" id="news-section">
+      <div class="container">
+        <h2 class="news-title">Tin tức mới nhất</h2>
+        <div class="news-slider">
+          <button class="slider-btn prev" aria-label="Trước">&#10094;</button>
+          <div class="news-list">
+            <!-- 4 bài tin tức sẽ được render ở đây bằng JS -->
+          </div>
+          <button class="slider-btn next" aria-label="Sau">&#10095;</button>
+        </div>
+      </div>
+    </section>
+        <!-- NEWSLETTER -->
+        <section class="newsletter" id="newsletter">
+            <h2>ĐĂNG KÝ NHẬN KHUYẾN MÃI</h2>
+            <div class="newsletter-desc">Đăng ký email để nhận thông tin khuyến mãi ưu đãi bất ngờ</div>
+            <form class="newsletter-form">
+                <input type="email" placeholder="Nhập địa chỉ email" required>
+                <button type="submit">ĐĂNG KÝ</button>
+            </form>
+        </section>
+    <!-- FOOTER -->
+    <footer class="footer-section">
+      <div class="footer-container">
+        <!-- Cột 1: Logo + Tên shop + Thông tin công ty -->
+        <div class="footer-col shop-info">
+          <img src="../../image/logo.png" alt="Milk Cat" class="footer-logo">
+          <div class="footer-shop-name">Milk Cat</div>
+          <div class="company-address">123 Đường Mèo Yêu, Phường Bến Nghé<br>Quận 1, TP.HCM</div>
+          <div class="company-phone">Hotline: <a href="tel:0901234567">0901 234 567</a></div>
+        </div>
+        <!-- Cột 2: Thông tin sản phẩm -->
+        <div class="footer-col contact-info">
+          <h4>Thông tin</h4>
+          <div class="footer-contact-item"><a href="thucan.html">Thức ăn cho mèo</a></div>
+          <div class="footer-contact-item"><a href="spa.html">Dịch vụ Spa</a></div>
+          <div class="footer-contact-item"><a href="thoitrang.html">Thời trang mèo</a></div>
+          <div class="footer-contact-item"><a href="phukien.html">Phụ kiện</a></div>
+          <div class="footer-contact-item"><a href="tintuc.html">Tin tức</a></div>
+        </div>
+        <!-- Cột 3: Chính sách -->
+        <div class="footer-col footer-policy">
+          <h4>Chính sách</h4>
+          <ul>
+            <li><a href="#">Chính sách bảo mật</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+            <li><a href="#">Chính sách bảo hành</a></li>
+          </ul>
+        </div>
+        <!-- Cột 4: Mạng xã hội + Map -->
+        <div class="footer-col footer-social-map">
+          <h4>Kết nối với chúng tôi</h4>
+          <div class="footer-social-icons">
+            <a href="https://facebook.com" target="_blank" class="footer-social-icon" title="Facebook">
+              <!-- Facebook SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#1877F2"/><path d="M21.5 16H18V27H14V16H11V12.5H14V10.5C14 8.57 15.57 7 17.5 7H21V10.5H18.5C18.22 10.5 18 10.72 18 11V12.5H21.5L21 16Z" fill="#fff"/></svg>
+            </a>
+            <a href="https://zalo.me" target="_blank" class="footer-social-icon" title="Zalo">
+              <!-- Zalo SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#0180DE"/><text x="8" y="21" font-size="10" fill="#fff" font-family="Arial">Zalo</text></svg>
+            </a>
+            <a href="https://tiktok.com" target="_blank" class="footer-social-icon" title="TikTok">
+              <!-- TikTok SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#000"/><path d="M22 13.5V17C22 19.21 20.21 21 18 21C15.79 21 14 19.21 14 17C14 14.79 15.79 13 18 13C18.34 13 18.67 13.04 19 13.09V15.5H20.5V11H17.5V12.5H19V13.09C18.67 13.04 18.34 13 18 13C15.24 13 13 15.24 13 18C13 20.76 15.24 23 18 23C20.76 23 23 20.76 23 18V13.5H22Z" fill="#fff"/></svg>
+            </a>
+            <a href="tel:0901234567" class="footer-social-icon" title="Hotline">
+              <!-- Phone SVG -->
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#25D366"/><path d="M22.5 20.5C21.5 19.5 20.5 19 19.5 19.5C18.5 20 17.5 21 16.5 20.5C15.5 20 13.5 18 13 17C12.5 16 13.5 15 14 14C14.5 13 14 12 13.5 11C13 10 12.5 9 11.5 9C10.5 9 9 10.5 9 12.5C9 18.5 13.5 23 19.5 23C21.5 23 23 21.5 23 20.5C23 19.5 22.5 20.5 22.5 20.5Z" fill="#fff"/></svg>
+            </a>
+          </div>
+          <div class="footer-map">
+            <iframe src="https://www.google.com/maps?q=10.7769,106.7009&z=15&output=embed" width="100%" height="90" style="border:0; border-radius:10px;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="footer-copyright">
+        © Bản quyền thuộc về Milk Cat Shop
+      </div>
+    </footer>
+    <script type="module" src="../../JS/main.js"></script>
+    
+    <!-- Emergency JavaScript to override container width -->
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Force override service-by-type container width
+        const serviceContainer = document.querySelector('#service-by-type .container');
+        if (serviceContainer) {
+            serviceContainer.style.setProperty('max-width', '1400px', 'important');
+            serviceContainer.style.setProperty('width', '100%', 'important');
+            serviceContainer.style.setProperty('margin', '0 auto', 'important');
+            console.log('✅ Service container width force-overridden to 1400px');
+        }
+        
+        // Double-check after a delay
+        setTimeout(function() {
+            const container = document.querySelector('#service-by-type .container');
+            if (container) {
+                const computedStyle = window.getComputedStyle(container);
+                console.log('📊 Container max-width:', computedStyle.maxWidth);
+                if (computedStyle.maxWidth !== '1400px') {
+                    container.style.maxWidth = '1400px !important';
+                    console.log('🔧 Second attempt to override container width');
+                }
+            }
+        }, 500);
+    });
+    </script>
+</body>
+</html> 

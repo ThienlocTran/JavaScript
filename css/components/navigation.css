@@ -1,0 +1,94 @@
+/* components/_navigation.css */
+
+/* === MAIN NAVIGATION === */
+.main-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.main-nav ul li {
+  position: relative;
+}
+.main-nav ul li a {
+  display: block;
+  padding: 12px 20px;
+  text-decoration: none;
+  color: #d2691e;
+  font-weight: 600;
+  font-size: 1.08rem;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+.main-nav ul li a:hover,
+.main-nav ul li a:focus {
+  background: #ffe0e9;
+  color: #ff7e5f;
+}
+/* Dropdown styles */
+.dropdown:hover > .dropdown-menu {
+  display: block !important;
+}
+.dropdown .dropdown-toggle::after {
+  content: " ▼";
+  font-size: 0.7em;
+}
+.dropdown-menu {
+  display: none !important;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 140px;
+  max-width: 200px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  border-radius: 10px;
+  z-index: 1000;
+  padding: 4px 0;
+  flex-direction: column;
+}
+.dropdown-menu li {
+  width: 100%;
+  display: block;
+}
+.dropdown-menu li a {
+  padding: 8px 18px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.dropdown-menu li a:hover {
+  background: #ffe0e9;
+  color: #ff7e5f;
+}
+/* Đăng ký button style */
+.register-btn {
+    margin-left: 16px;
+    padding: 6px 16px;
+    background: #e67e22;
+    color: #fff;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.register-btn:hover {
+    background: #cf711f;
+}
+
+@media (max-width: 900px) {
+  .main-nav ul {
+    gap: 12px;
+  }
+  .main-nav ul li a {
+    font-size: 0.98rem;
+    padding: 8px 10px;
+  }
+}

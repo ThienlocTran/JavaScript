@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thức Ăn Thú Cưng - MilkCat Shop</title>
+    <link rel="stylesheet" href="../../css/base/reset.css">
+    <link rel="stylesheet" href="../../css/base/style.css">
+    <link rel="stylesheet" href="../../css/base/responsive.css">
+    <link rel="stylesheet" href="../../css/components/header.css">
+    <link rel="stylesheet" href="../../css/components/navigation.css">
+    <link rel="stylesheet" href="../../css/components/buttons.css">
+    <link rel="stylesheet" href="../../css/components/cart.css">
+    <link rel="stylesheet" href="../../css/components/footer.css">
+    <link rel="stylesheet" href="../../css/components/product-card.css">
+    <link rel="stylesheet" href="../../css/style.css">
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> 0123 456 789</span>
+                    <span><i class="fas fa-envelope"></i> info@milkcatshop.com</span>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="../../image/logo.png" alt="MilkCat Shop">
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li class="dropdown">
+                            <a href="#">Sản phẩm <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="thucan.html">Thức ăn</a></li>
+                                <li><a href="spa.html">Spa & Chăm sóc</a></li>
+                                <li><a href="thoitrang.html">Thời trang</a></li>
+                                <li><a href="phukien.html">Phụ kiện</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                        <button><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="cart-icon" id="cartIcon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section food-hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Thức Ăn Thú Cưng</h1>
+                <p>Dinh dưỡng chất lượng cao, đảm bảo sức khỏe cho thú cưng của bạn</p>
+                <a href="#featured-food" class="cta-button">Khám phá ngay</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Food Categories -->
+    <section class="food-categories">
+        <div class="container">
+            <h2 class="section-title">Danh Mục Thức Ăn</h2>
+            <div class="category-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Thức ăn khô</h3>
+                    <p>Hạt khô, thức ăn viên</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3>Thức ăn ướt</h3>
+                    <p>Pate, súp, thức ăn đóng hộp</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-bone"></i>
+                    </div>
+                    <h3>Thức ăn bổ sung</h3>
+                    <p>Vitamin, khoáng chất, thực phẩm chức năng</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-cookie-bite"></i>
+                    </div>
+                    <h3>Bánh thưởng</h3>
+                    <p>Bánh kẹo, snack, đồ ăn vặt</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Food Section -->
+    <section id="featured-food" class="featured-food">
+        <div class="container">
+            <h2 class="section-title">Thức Ăn Nổi Bật</h2>
+            <div class="product-grid" id="foodProductGrid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination-controls">
+                <button class="prev-btn" id="prevBtn">← Trước</button>
+                <span class="page-info" id="pageInfo">Trang 1</span>
+                <button class="next-btn" id="nextBtn">Sau →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition Guide Section -->
+    <section class="nutrition-guide">
+        <div class="container">
+            <h2 class="section-title">Hướng Dẫn Dinh Dưỡng</h2>
+            <div class="nutrition-grid">
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-baby"></i>
+                    </div>
+                    <h3>Mèo con (0-12 tháng)</h3>
+                    <p>Thức ăn giàu protein, canxi và vitamin D để phát triển xương và cơ bắp</p>
+                </div>
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-cat"></i>
+                    </div>
+                    <h3>Mèo trưởng thành (1-7 tuổi)</h3>
+                    <p>Chế độ ăn cân bằng với protein, chất béo và carbohydrate phù hợp</p>
+                </div>
+                <div class="nutrition-card">
+                    <div class="nutrition-icon">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <h3>Mèo già (7+ tuổi)</h3>
+                    <p>Thức ăn ít calo, giàu chất xơ và các chất chống oxy hóa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feeding Tips Section -->
+    <section class="feeding-tips">
+        <div class="container">
+            <h2 class="section-title">Mẹo Cho Ăn</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Cho ăn đúng giờ</h3>
+                    <p>Thiết lập lịch ăn cố định để tạo thói quen tốt cho thú cưng</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Nước sạch luôn có sẵn</h3>
+                    <p>Thay nước thường xuyên và đảm bảo thú cưng luôn có nước sạch để uống</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <h3>Khẩu phần phù hợp</h3>
+                    <p>Cho ăn theo hướng dẫn trên bao bì và điều chỉnh theo nhu cầu của thú cưng</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Đăng ký nhận tin</h2>
+                <p>Nhận thông tin về sản phẩm mới và khuyến mãi đặc biệt</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Nhập email của bạn" required>
+                    <button type="submit">Đăng ký</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MilkCat Shop</h3>
+                    <p>Chăm sóc thú cưng của bạn với tình yêu thương và trách nhiệm</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="html/thucan.html">Thức ăn</a></li>
+                        <li><a href="html/spa.html">Spa & Chăm sóc</a></li>
+                        <li><a href="html/thoitrang.html">Thời trang</a></li>
+                        <li><a href="html/phukien.html">Phụ kiện</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li><a href="#about">Về chúng tôi</a></li>
+                        <li><a href="#contact">Liên hệ</a></li>
+                        <li><a href="#shipping">Chính sách vận chuyển</a></li>
+                        <li><a href="#return">Chính sách đổi trả</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Thông tin liên hệ</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Đường ABC, Quận 1, TP.HCM</p>
+                    <p><i class="fas fa-phone"></i> 0123 456 789</p>
+                    <p><i class="fas fa-envelope"></i> info@milkcatshop.com</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 MilkCat Shop. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="cart-modal">
+        <div class="cart-modal-content">
+            <div class="cart-modal-header">
+                <h3>Giỏ hàng</h3>
+                <button class="close-cart" id="closeCart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-total">
+                <div class="total-info">
+                    <span>Tổng cộng:</span>
+                    <span id="cartTotal">0 ₫</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://kit.fontawesome.com/your-fontawesome-kit.js"></script>
+    <script type="module" src="../../JS/main.js"></script>
+    <script type="module">
+        import { featuredProducts } from '../../JS/modules/productData.js';
+        import { renderProductCard } from '../../JS/modules/productCard.js';
+        import cartService from '../../JS/services/cartService.js';
+
+        // Filter food products
+        const foodProducts = Object.values(featuredProducts).filter(product => 
+            product.category === 'thucan'
+        );
+
+        const PRODUCTS_PER_PAGE = 6;
+        let currentPage = 0;
+
+        function renderFoodProducts(page = 0) {
+            const startIndex = page * PRODUCTS_PER_PAGE;
+            const endIndex = startIndex + PRODUCTS_PER_PAGE;
+            const productsToShow = foodProducts.slice(startIndex, endIndex);
+
+            const productGrid = document.getElementById('foodProductGrid');
+            productGrid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const productCard = renderProductCard(product);
+                productGrid.appendChild(productCard);
+            });
+
+            // Add event listeners for add to cart buttons
+            const addToCartButtons = productGrid.querySelectorAll('.add-to-cart-btn');
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const productId = button.closest('.product-card').getAttribute('data-id');
+                    const product = featuredProducts[productId];
+                    if (product) {
+                        cartService.addToCart(product, 1);
+                    }
+                });
+            });
+
+            // Add event listeners for quick view
+            const productImages = productGrid.querySelectorAll('.product-img, .quick-view-btn');
+            productImages.forEach(element => {
+                element.addEventListener('click', () => {
+                    const productId = element.closest('.product-card').getAttribute('data-id');
+                    window.location.href = `../chitiet/product-detail.html?id=${productId}`;
+                });
+            });
+
+            updatePaginationButtons();
+        }
+
+        function updatePaginationButtons() {
+            const totalPages = Math.ceil(foodProducts.length / PRODUCTS_PER_PAGE);
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const pageInfo = document.getElementById('pageInfo');
+
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage >= totalPages - 1;
+            pageInfo.textContent = `Trang ${currentPage + 1} / ${totalPages}`;
+        }
+
+        function bindPaginationEvents() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.addEventListener('click', () => {
+                if (currentPage > 0) {
+                    currentPage--;
+                    renderFoodProducts(currentPage);
+                }
+            });
+
+            nextBtn.addEventListener('click', () => {
+                const totalPages = Math.ceil(foodProducts.length / PRODUCTS_PER_PAGE);
+                if (currentPage < totalPages - 1) {
+                    currentPage++;
+                    renderFoodProducts(currentPage);
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderFoodProducts();
+            bindPaginationEvents();
+            console.log('✅ Trang Thức ăn đã sẵn sàng với hiển thị sản phẩm động!');
+        });
+    </script>
+</body>
+</html>

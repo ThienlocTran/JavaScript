@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo Login - MilkCat Shop</title>
+    <link rel="stylesheet" href="css/base/reset.css">
+    <link rel="stylesheet" href="css/base/style.css">
+    <link rel="stylesheet" href="css/components/header.css">
+    <link rel="stylesheet" href="css/components/login-modal.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        .demo-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .demo-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .demo-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+        .demo-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .demo-accounts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .demo-account {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #e1e1e1;
+            transition: all 0.3s;
+        }
+        .demo-account:hover {
+            border-color: #ff7e5f;
+            transform: translateY(-2px);
+        }
+        .demo-account h4 {
+            color: #ff7e5f;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .demo-account p {
+            margin: 5px 0;
+            font-size: 12px;
+            color: #666;
+        }
+        .demo-btn {
+            background: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 81, 47, 0.3);
+        }
+        .demo-btn.secondary {
+            background: #6c757d;
+        }
+        .demo-btn.secondary:hover {
+            background: #5a6268;
+        }
+        .demo-instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196f3;
+        }
+        .demo-instructions h4 {
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+        .demo-instructions ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .demo-instructions li {
+            margin-bottom: 5px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="header-left">
+                <img src="image/logo.png" alt="Milk Cat Logo" class="logo-img" />
+                <span class="shop-name">Milk Cat</span>
+            </div>
+            <div class="header-right">
+                <button class="cart-btn" aria-label="Giỏ hàng">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <button class="btn btn-login">Đăng nhập</button>
+                <button class="btn btn-register">Đăng ký</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- DEMO CONTENT -->
+    <div class="demo-container">
+        <h1 class="demo-title">Demo Chức Năng Đăng Nhập</h1>
+        
+        <div class="demo-section">
+            <h3>📋 Tài khoản demo có sẵn:</h3>
+            <div class="demo-accounts">
+                <div class="demo-account">
+                    <h4>👑 Admin Account</h4>
+                    <p><strong>Email:</strong> admin@milkcat.com</p>
+                    <p><strong>Password:</strong> admin123</p>
+                    <p><strong>Name:</strong> Admin MilkCat</p>
+                </div>
+                <div class="demo-account">
+                    <h4>👤 User Account</h4>
+                    <p><strong>Email:</strong> user@milkcat.com</p>
+                    <p><strong>Password:</strong> user123</p>
+                    <p><strong>Name:</strong> User Demo</p>
+                </div>
+                <div class="demo-account">
+                    <h4>🧪 Test Account</h4>
+                    <p><strong>Email:</strong> test@milkcat.com</p>
+                    <p><strong>Password:</strong> test123</p>
+                    <p><strong>Name:</strong> Test User</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🎯 Các tính năng đã implement:</h3>
+            <div class="demo-instructions">
+                <h4>✅ Chức năng hoàn thành:</h4>
+                <ul>
+                    <li><strong>Modal đăng nhập/đăng ký</strong> với animation đẹp</li>
+                    <li><strong>Form validation</strong> real-time cho email, password, name</li>
+                    <li><strong>Loading state</strong> khi submit form</li>
+                    <li><strong>Error handling</strong> và hiển thị lỗi</li>
+                    <li><strong>LocalStorage</strong> để lưu trạng thái đăng nhập</li>
+                    <li><strong>Auto-login</strong> khi refresh trang</li>
+                    <li><strong>User info display</strong> sau khi đăng nhập</li>
+                    <li><strong>Logout functionality</strong> với notification</li>
+                    <li><strong>Responsive design</strong> cho mobile</li>
+                    <li><strong>Keyboard support</strong> (ESC để đóng modal)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h3>🧪 Test các tính năng:</h3>
+            <button class="demo-btn" onclick="testLogin()">🔐 Test Đăng Nhập</button>
+            <button class="demo-btn" onclick="testRegister()">📝 Test Đăng Ký</button>
+            <button class="demo-btn secondary" onclick="clearStorage()">🗑️ Clear LocalStorage</button>
+            <button class="demo-btn secondary" onclick="showUserInfo()">👤 Show User Info</button>
+        </div>
+
+        <div class="demo-section">
+            <h3>📝 Hướng dẫn sử dụng:</h3>
+            <div class="demo-instructions">
+                <h4>🎯 Cách test:</h4>
+                <ul>
+                    <li>Click nút "Đăng nhập" để mở modal</li>
+                    <li>Sử dụng một trong các tài khoản demo ở trên</li>
+                    <li>Test validation bằng cách nhập sai email/password</li>
+                    <li>Test đăng ký tài khoản mới</li>
+                    <li>Test logout và auto-login khi refresh</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="JS/main.js"></script>
+    <script>
+        // Demo functions
+        function testLogin() {
+            const loginBtn = document.querySelector('.btn-login');
+            if (loginBtn) {
+                loginBtn.click();
+            }
+        }
+
+        function testRegister() {
+            const registerBtn = document.querySelector('.btn-register');
+            if (registerBtn) {
+                registerBtn.click();
+            }
+        }
+
+        function clearStorage() {
+            localStorage.clear();
+            alert('✅ Đã xóa localStorage! Refresh trang để test lại.');
+        }
+
+        function showUserInfo() {
+            const user = localStorage.getItem('milkcat_user');
+            if (user) {
+                const userData = JSON.parse(user);
+                alert(`👤 User Info:\nName: ${userData.name}\nEmail: ${userData.email}\nLogin Time: ${userData.loginTime}`);
+            } else {
+                alert('❌ Chưa có user nào đăng nhập!');
+            }
+        }
+
+        // Auto-fill demo account
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add click handlers to demo accounts
+            const demoAccounts = document.querySelectorAll('.demo-account');
+            demoAccounts.forEach(account => {
+                account.addEventListener('click', () => {
+                    const email = account.querySelector('p:nth-child(2)').textContent.split(': ')[1];
+                    const password = account.querySelector('p:nth-child(3)').textContent.split(': ')[1];
+                    
+                    // Store demo credentials for auto-fill
+                    sessionStorage.setItem('demo_email', email);
+                    sessionStorage.setItem('demo_password', password);
+                    
+                    alert(`✅ Đã lưu thông tin demo:\nEmail: ${email}\nPassword: ${password}\n\nClick "Test Đăng Nhập" để sử dụng!`);
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
